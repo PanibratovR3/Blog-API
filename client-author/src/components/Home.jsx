@@ -14,7 +14,7 @@ function Home() {
       })
         .then((response) => {
           if (!response.ok) {
-            throw new Error("A problem with server has occured");
+            throw new Error("Server error");
           } else {
             return response.json();
           }
@@ -28,6 +28,7 @@ function Home() {
   const { loadingFlag, error } = useAuth(
     "http://localhost:5000/api/author/auth/verification"
   );
+  console.log(error);
   if (loadingFlag) {
     return (
       <div>
@@ -37,7 +38,7 @@ function Home() {
   } else if (error) {
     return (
       <div>
-        <p>{error}</p>
+        <p>Server error was encountered.</p>
       </div>
     );
   } else {
