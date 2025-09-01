@@ -5,11 +5,24 @@ const bcrypt = require("bcryptjs");
 const app = express();
 const { PrismaClient, Status } = require("./generated/prisma");
 const prisma = new PrismaClient();
+require("dotenv").config({ quiet: true });
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cors());
 
 const PORT = 5000;
+
+function verifyToken(request, response, next) {
+  const bearerHeader = request.headers["authorization"];
+  if (typeof bearerHeader !== "undefined") {
+    const bearer = bearerHeader.split(" ");
+    const bearerToken = bearer[1];
+    request.token = bearerToken;
+    next();
+  } else {
+    response.sendStatus(403);
+  }
+}
 
 app.get("/api", (request, response) => {
   response.json({
@@ -36,6 +49,20 @@ app.post("/api/author/auth/sign-up/", async (request, response) => {
       message: "Signing up...",
     });
   }
+});
+
+app.get("/api/author/auth/verification", verifyToken, (request, response) => {
+  jwt.verify(request.token, process.env.TOKEN_SECRET_KEY, (error, authData) => {
+    if (error) {
+      response.json({
+        message: "Access denied due to expired token.",
+      });
+    } else {
+      response.json({
+        user: authData.user,
+      });
+    }
+  });
 });
 
 app.listen(PORT, () => console.log(`Server is listening on port ${PORT}`));
