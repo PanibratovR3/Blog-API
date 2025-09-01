@@ -5,19 +5,27 @@ function Home() {
   const verificationResult = useRef(null);
   function useAuth(url) {
     const [loadingFlag, setLoadingFlag] = useState(true);
+    const [error, setError] = useState(null);
     useEffect(() => {
       fetch(url, {
         headers: {
           Authorization: `Bearer: ${jwtToken}`,
         },
       })
-        .then((response) => response.json())
+        .then((response) => {
+          if (!response.ok) {
+            throw new Error("A problem with server has occured");
+          } else {
+            return response.json();
+          }
+        })
         .then((jsonResponse) => (verificationResult.current = jsonResponse))
+        .catch((error) => setError(error.message))
         .finally(() => setLoadingFlag(false));
     }, [url]);
-    return loadingFlag;
+    return { loadingFlag, error };
   }
-  const loadingFlag = useAuth(
+  const { loadingFlag, error } = useAuth(
     "http://localhost:5000/api/author/auth/verification"
   );
   if (loadingFlag) {
@@ -26,7 +34,14 @@ function Home() {
         <p>Loading...</p>
       </div>
     );
+  } else if (error) {
+    return (
+      <div>
+        <p>{error}</p>
+      </div>
+    );
   } else {
+    console.log(verificationResult.current);
     if (verificationResult.current.message)
       return (
         <div>
