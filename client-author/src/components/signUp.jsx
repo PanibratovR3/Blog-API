@@ -1,6 +1,37 @@
 import "../styles/signUp.css";
+import { useState } from "react";
 
 function SignUp() {
+  const [signUpData, setSignUpData] = useState({
+    firstName: "",
+    lastName: "",
+    userName: "",
+    password: "",
+  });
+  const handleFirstNameInputChange = (event) => {
+    setSignUpData({
+      ...signUpData,
+      firstName: event.target.value,
+    });
+  };
+  const handleLastNameInputChange = (event) => {
+    setSignUpData({
+      ...signUpData,
+      lastName: event.target.value,
+    });
+  };
+  const handleUserNameInputChange = (event) => {
+    setSignUpData({
+      ...signUpData,
+      userName: event.target.value,
+    });
+  };
+  const handlePasswordInputChange = (event) => {
+    setSignUpData({
+      ...signUpData,
+      password: event.target.value,
+    });
+  };
   return (
     <div>
       <div className="sign-up-header">Sign up</div>
@@ -13,8 +44,10 @@ function SignUp() {
               id="firstName"
               minLength="3"
               maxLength="10"
+              pattern="[a-zA-Z]+"
               name="firstName"
               placeholder="John"
+              onChange={handleFirstNameInputChange}
               required
             />
           </div>
@@ -25,8 +58,10 @@ function SignUp() {
               id="lastName"
               minLength="3"
               maxLength="10"
+              pattern="[a-zA-Z]+"
               name="lastName"
               placeholder="Doe"
+              onChange={handleLastNameInputChange}
               required
             />
           </div>
@@ -37,6 +72,7 @@ function SignUp() {
               id="userName"
               name="userName"
               placeholder="jdoe@mail.com"
+              onChange={handleUserNameInputChange}
               required
             />
           </div>
@@ -46,8 +82,11 @@ function SignUp() {
               type="password"
               id="password"
               name="password"
+              pattern="^\S*$"
+              title="No spaces within the input."
               minLength="5"
               maxLength="10"
+              onChange={handlePasswordInputChange}
               required
             />
           </div>
