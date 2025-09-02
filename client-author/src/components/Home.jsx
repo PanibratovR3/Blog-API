@@ -50,7 +50,9 @@ function Home() {
           <h1>Page for authors.</h1>
           <div className="log-status">
             <div className="not-logged-in">You are not logged in.</div>
-            <button className="sign-in-button">Sign in</button>
+            <Link to="/sign-in">
+              <button className="sign-in-button">Sign in</button>
+            </Link>
           </div>
           <div className="sign-in-status">
             <div className="sign-in-text">Don't have an account?</div>

@@ -1,6 +1,7 @@
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import Home from "./components/Home.jsx";
 import SignUp from "./components/signUp.jsx";
+import SignIn from "./components/signIn.jsx";
 // import { useEffect } from "react";
 // import { useRef } from "react";
 // import { useState } from "react";
@@ -14,6 +15,10 @@ function App() {
     {
       path: "/sign-up",
       element: <SignUp />,
+    },
+    {
+      path: "/sign-in",
+      element: <SignIn />,
     },
   ]);
   return <RouterProvider router={router} />;
