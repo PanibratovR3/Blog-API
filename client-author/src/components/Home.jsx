@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import "../styles/home.css";
 
 function Home() {
   let jwtToken = localStorage.getItem("jwt") || "";
@@ -28,7 +29,6 @@ function Home() {
   const { loadingFlag, error } = useAuth(
     "http://localhost:5000/api/author/auth/verification"
   );
-  console.log(error);
   if (loadingFlag) {
     return (
       <div>
@@ -42,13 +42,19 @@ function Home() {
       </div>
     );
   } else {
-    console.log(verificationResult.current);
+    console.log(verificationResult.current.message);
     if (verificationResult.current.message)
       return (
         <div>
           <h1>Page for authors.</h1>
-          <p>You are not logged in.</p>
-          <p>{verificationResult.current.message}</p>
+          <div className="log-status">
+            <div className="not-logged-in">You are not logged in.</div>
+            <button className="sign-in-button">Sign in</button>
+          </div>
+          <div className="sign-in-status">
+            <div className="sign-in-text">Don't have an account?</div>
+            <button className="sign-up-button">Sign up</button>
+          </div>
         </div>
       );
   }
