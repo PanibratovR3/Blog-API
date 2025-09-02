@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import "../styles/home.css";
+import { Link } from "react-router-dom";
 
 function Home() {
   let jwtToken = localStorage.getItem("jwt") || "";
@@ -53,7 +54,9 @@ function Home() {
           </div>
           <div className="sign-in-status">
             <div className="sign-in-text">Don't have an account?</div>
-            <button className="sign-up-button">Sign up</button>
+            <Link to="/sign-up">
+              <button className="sign-up-button">Sign up</button>
+            </Link>
           </div>
         </div>
       );
