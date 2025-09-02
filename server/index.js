@@ -73,4 +73,9 @@ app.get("/api/author/auth/verification", verifyToken, (request, response) => {
   });
 });
 
+app.post("/api/author/auth/sign-in", async (request, response) => {
+  const { userName, password } = request.body;
+  console.log(userName, password);
+});
+
 app.listen(PORT, () => console.log(`Server is listening on port ${PORT}`));
