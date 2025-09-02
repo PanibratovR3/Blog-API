@@ -10,3 +10,9 @@
     gap: 8px;
     padding: 5px;
 }
+
+.sign-up-error {
+    text-align: center;
+    color: darkred;
+    font-size: 1.5rem;
+}

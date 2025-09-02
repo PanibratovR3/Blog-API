@@ -1,13 +1,17 @@
 import "../styles/signUp.css";
-import { useState } from "react";
+import { useState, useRef } from "react";
+import { useNavigate } from "react-router-dom";
 
 function SignUp() {
+  const [errorFlag, setErrorFlag] = useState(false);
+  const errorMessage = useRef(null);
   const [signUpData, setSignUpData] = useState({
     firstName: "",
     lastName: "",
     userName: "",
     password: "",
   });
+  const navigate = useNavigate();
   const handleFirstNameInputChange = (event) => {
     setSignUpData({
       ...signUpData,
@@ -32,11 +36,37 @@ function SignUp() {
       password: event.target.value,
     });
   };
+  const handleSignUpSubmit = (event) => {
+    event.preventDefault();
+    fetch("http://localhost:5000/api/author/auth/sign-up/", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(signUpData),
+    })
+      .then((response) => response.json())
+      .then((response) => {
+        if ("error" in response) {
+          errorMessage.current = response.error;
+          setErrorFlag(true);
+        } else {
+          setSignUpData({
+            firstName: "",
+            lastName: "",
+            userName: "",
+            password: "",
+          });
+          navigate("/");
+        }
+      })
+      .catch((error) => console.error(error));
+  };
   return (
     <div>
       <div className="sign-up-header">Sign up</div>
       <div>
-        <form>
+        <form onSubmit={handleSignUpSubmit}>
           <div className="form-row">
             <label htmlFor="firstName">First name:</label>
             <input
@@ -95,6 +125,7 @@ function SignUp() {
           </div>
         </form>
       </div>
+      <div className="sign-up-error">{errorFlag && errorMessage.current}</div>
     </div>
   );
 }
