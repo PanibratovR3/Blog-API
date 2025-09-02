@@ -31,22 +31,30 @@ app.get("/api", (request, response) => {
 });
 
 app.post("/api/author/auth/sign-up/", async (request, response) => {
-  const { firstName, lastName, username, password } = request.body;
-  const hashedPassword = await bcrypt.hash(password, (salt = 10));
-  const existingAuthors = await prisma.user.findMany({
+  const { firstName, lastName, userName, password } = request.body;
+  const hashedPassword = await bcrypt.hash(password, 10);
+  const existingAuthor = await prisma.user.findUnique({
     where: {
-      username: username,
-      password: hashedPassword,
+      username: userName,
       status: Status.AUTHOR,
     },
   });
-  if (existingAuthors.length !== 0) {
+  if (existingAuthor !== null) {
     response.json({
-      error: "New author with username and password already exists.",
+      error: "New author with username already exists.",
     });
   } else {
+    await prisma.user.create({
+      data: {
+        firstName: firstName,
+        lastName: lastName,
+        username: userName,
+        password: hashedPassword,
+        status: Status.AUTHOR,
+      },
+    });
     response.json({
-      message: "Signing up...",
+      message: "Success!",
     });
   }
 });
