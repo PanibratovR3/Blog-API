@@ -70,6 +70,11 @@ function Home() {
               Welcome, <i>{verificationResult.current.user.username}</i>.
             </div>
           </div>
+          <div className="new-post-container">
+            <Link to="/create-post">
+              <button className="new-post-button">Create new post.</button>
+            </Link>
+          </div>
           <div className="posts">
             <div className="posts-header">Your posts.</div>
           </div>

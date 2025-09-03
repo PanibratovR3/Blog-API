@@ -34,3 +34,12 @@
     font-size: 2.8rem;
     padding: 30px;
 }
+
+.new-post-container {
+    padding: 20px;
+}
+
+.new-post-button {
+    background-color: aqua;
+    font-weight: bold;
+}

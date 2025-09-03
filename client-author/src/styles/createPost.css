@@ -1,0 +1,23 @@
+.text-field {
+    resize: none;
+    min-width: 70vw;
+    min-height: 50vh;
+    font-size: 1.5rem;
+}
+
+.title-field {
+    min-width: 500px;
+    font-size: 2rem;
+}
+
+.create-post-button {
+    background-color: black;
+    color: white;
+    font-weight: bold;
+}
+
+.create-post-header {
+    text-align: center;
+    font-style: italic;
+    font-size: 3rem;
+}
