@@ -11,7 +11,7 @@
     padding: 5px;
 }
 
-.sign-up-error {
+.error {
     text-align: center;
     color: darkred;
     font-size: 1.5rem;

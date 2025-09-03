@@ -43,8 +43,7 @@ function Home() {
       </div>
     );
   } else {
-    console.log(verificationResult.current.message);
-    if (verificationResult.current.message)
+    if (verificationResult.current.message) {
       return (
         <div>
           <h1>Page for authors.</h1>
@@ -62,6 +61,21 @@ function Home() {
           </div>
         </div>
       );
+    } else {
+      return (
+        <div>
+          <h1>Page for authors.</h1>
+          <div className="log-status">
+            <div className="logged-in">
+              Welcome, <i>{verificationResult.current.user.username}</i>.
+            </div>
+          </div>
+          <div className="posts">
+            <div className="posts-header">Your posts.</div>
+          </div>
+        </div>
+      );
+    }
   }
 }
 

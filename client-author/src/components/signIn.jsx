@@ -1,11 +1,15 @@
 import "../styles/signIn.css";
-import { useState } from "react";
+import { useState, useRef } from "react";
+import { useNavigate } from "react-router-dom";
 
 function SignIn() {
   const [signInData, setSignInData] = useState({
     userName: "",
     password: "",
   });
+  const [errorFlag, setErrorFlag] = useState(false);
+  const errorMessage = useRef(null);
+  const navigate = useNavigate();
   const handleUserNameChange = (event) => {
     setSignInData({
       ...signInData,
@@ -20,6 +24,36 @@ function SignIn() {
   };
   const handleSignInSubmit = (event) => {
     event.preventDefault();
+    fetch("http://localhost:5000/api/author/auth/sign-in", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(signInData),
+    })
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error("Server error.");
+        }
+        return response.json();
+      })
+      .then((response) => {
+        if ("error" in response) {
+          errorMessage.current = response.error;
+          setErrorFlag(true);
+        } else {
+          localStorage.setItem("jwt", response.token);
+          setSignInData({
+            userName: "",
+            password: "",
+          });
+          navigate("/");
+        }
+      })
+      .catch(() => {
+        errorMessage.current = "A server error has occured.";
+        setErrorFlag(true);
+      });
   };
   return (
     <div>
@@ -52,6 +86,7 @@ function SignIn() {
           </div>
         </form>
       </div>
+      <div className="error">{errorFlag && errorMessage.current}</div>
     </div>
   );
 }

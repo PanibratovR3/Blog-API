@@ -125,7 +125,7 @@ function SignUp() {
           </div>
         </form>
       </div>
-      <div className="sign-up-error">{errorFlag && errorMessage.current}</div>
+      <div className="error">{errorFlag && errorMessage.current}</div>
     </div>
   );
 }

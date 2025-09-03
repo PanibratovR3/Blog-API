@@ -75,7 +75,32 @@ app.get("/api/author/auth/verification", verifyToken, (request, response) => {
 
 app.post("/api/author/auth/sign-in", async (request, response) => {
   const { userName, password } = request.body;
-  console.log(userName, password);
+  const user = await prisma.user.findUnique({
+    where: {
+      username: userName,
+    },
+  });
+  if (!user) {
+    return response.json({ error: "Username does not exist." });
+  }
+  const matchPassword = await bcrypt.compare(password, user.password);
+  if (!matchPassword) {
+    return response.json({ error: "Incorrect password." });
+  }
+  const matchStatus = user.status === Status.AUTHOR;
+  if (!matchStatus) {
+    return response.json({ error: "You are not an author." });
+  }
+  jwt.sign(
+    { user },
+    process.env.TOKEN_SECRET_KEY,
+    { expiresIn: "3h" },
+    (error, token) => {
+      response.json({
+        token,
+      });
+    }
+  );
 });
 
 app.listen(PORT, () => console.log(`Server is listening on port ${PORT}`));
