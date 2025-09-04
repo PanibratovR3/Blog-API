@@ -1,6 +1,6 @@
 import { useParams, useNavigate } from "react-router-dom";
 import "../styles/updatePost.css";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 
 function UpdatePost() {
   const { id } = useParams();
@@ -10,6 +10,8 @@ function UpdatePost() {
     title: "",
     text: "",
   });
+  const errorMessage = useRef(null);
+  const [errorFlag, setErrorFlag] = useState(false);
   function useFetchPostOfUserById(url) {
     const [postLoadingFlag, setPostLoadingFlag] = useState(true);
     const [postError, setPostError] = useState(null);
@@ -54,6 +56,34 @@ function UpdatePost() {
       text: event.target.value,
     });
   };
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    fetch(`http://localhost:5000/api/author/posts/${id}`, {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${jwtToken}`,
+      },
+      body: JSON.stringify(updatePostFormData),
+    })
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error("Server error.");
+        }
+        return response.json();
+      })
+      .then(() => {
+        setUpdatePostFormData({
+          title: "",
+          text: "",
+        });
+        navigate("/");
+      })
+      .catch(() => {
+        errorMessage.current = "Server error has occurred.";
+        setErrorFlag(true);
+      });
+  };
   const { postLoadingFlag, postError } = useFetchPostOfUserById(
     `http://localhost:5000/api/author/posts/${id}`
   );
@@ -74,7 +104,7 @@ function UpdatePost() {
       <div>
         <div className="post-header">Update post</div>
         <div>
-          <form>
+          <form onSubmit={handleSubmit}>
             <div className="form-row">
               <label htmlFor="title">Title:</label>
               <input
@@ -109,6 +139,7 @@ function UpdatePost() {
             </div>
           </form>
         </div>
+        <div className="error">{errorFlag && errorMessage.current}</div>
       </div>
     );
   }

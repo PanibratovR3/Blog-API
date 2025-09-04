@@ -188,18 +188,17 @@ app.put("/api/author/posts/:id", verifyToken, async (request, response) => {
       } else {
         const { id } = request.params;
         const { title, text } = request.body;
-        console.log("ID of post:", id);
-        console.log("Title of post:", title);
-        console.log("Text of post: ", text);
-        // await prisma.post.update({
-        //   data: {
-        //     title: title,
-        //     text: text
-        //   }, where: {
-        //     id: Number(id)
-        //   }
-        // });
-        response.json({ message: "Updating..." });
+        await prisma.post.update({
+          data: {
+            title: title,
+            text: text,
+            dateOfModification: new Date(),
+          },
+          where: {
+            id: Number(id),
+          },
+        });
+        response.json({ message: "Success." });
       }
     }
   );

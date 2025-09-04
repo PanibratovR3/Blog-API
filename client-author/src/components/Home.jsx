@@ -158,7 +158,15 @@ function Home() {
                         {createdPostDate.toLocaleTimeString()}
                       </div>
                       {postItem.dateOfModification && (
-                        <div className="post-date-updated">Updated at: </div>
+                        <div className="post-date-updated">
+                          Updated at:{" "}
+                          {new Date(
+                            postItem.dateOfModification
+                          ).toLocaleDateString()}{" "}
+                          {new Date(
+                            postItem.dateOfModification
+                          ).toLocaleTimeString()}
+                        </div>
                       )}
                       {postItem.dateOfPublication && (
                         <div className="post-date-published">
