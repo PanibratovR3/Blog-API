@@ -5,16 +5,14 @@ import { useState, useEffect } from "react";
 function UpdatePost() {
   const { id } = useParams();
   const jwtToken = localStorage.getItem("jwt") || "";
+  const navigate = useNavigate();
   const [updatePostFormData, setUpdatePostFormData] = useState({
     title: "",
     text: "",
   });
-  const navigate = useNavigate();
-  console.log("ID of Post:", id, typeof id);
   function useFetchPostOfUserById(url) {
     const [postLoadingFlag, setPostLoadingFlag] = useState(true);
     const [postError, setPostError] = useState(null);
-    const [postData, setPostData] = useState(null);
     useEffect(() => {
       fetch(url, {
         headers: {
@@ -32,7 +30,6 @@ function UpdatePost() {
           if ("message" in response) {
             navigate("/");
           } else {
-            setPostData(response.authorPost);
             setUpdatePostFormData({
               ...updatePostFormData,
               title: response.authorPost.title,
@@ -43,9 +40,21 @@ function UpdatePost() {
         .catch((error) => setPostError(error.message))
         .finally(() => setPostLoadingFlag(false));
     }, [url]);
-    return { postLoadingFlag, postError, postData };
+    return { postLoadingFlag, postError };
   }
-  const { postLoadingFlag, postError, postData } = useFetchPostOfUserById(
+  const handleTitleChange = (event) => {
+    setUpdatePostFormData({
+      ...updatePostFormData,
+      title: event.target.value,
+    });
+  };
+  const handleTextChange = (event) => {
+    setUpdatePostFormData({
+      ...updatePostFormData,
+      text: event.target.value,
+    });
+  };
+  const { postLoadingFlag, postError } = useFetchPostOfUserById(
     `http://localhost:5000/api/author/posts/${id}`
   );
   if (postLoadingFlag) {
@@ -61,7 +70,6 @@ function UpdatePost() {
       </div>
     );
   } else {
-    console.log(postData);
     return (
       <div>
         <div className="post-header">Update post</div>
@@ -77,7 +85,8 @@ function UpdatePost() {
                 placeholder="Title of new post"
                 minLength="10"
                 className="title-field"
-                value={postData.title}
+                value={updatePostFormData.title}
+                onChange={handleTitleChange}
               />
             </div>
             <div className="form-row">
@@ -91,7 +100,8 @@ function UpdatePost() {
                 required
                 minLength="50"
                 placeholder="Text of your post..."
-                value={postData.text}
+                value={updatePostFormData.text}
+                onChange={handleTextChange}
               ></textarea>
             </div>
             <div className="form-row">
