@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import "../styles/home.css";
-import { Link } from "react-router-dom";
+import { data, Link } from "react-router-dom";
 
 function Home() {
   let jwtToken = localStorage.getItem("jwt") || "";
@@ -27,8 +27,39 @@ function Home() {
     }, [url]);
     return { loadingFlag, error };
   }
+  function useFetchPostsOfUser(url) {
+    const [loadingPostsFlag, setLoadingPostsFlag] = useState(true);
+    const [postsError, setPostsError] = useState(null);
+    const [posts, setPosts] = useState(null);
+    useEffect(() => {
+      fetch(url, {
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${jwtToken}`,
+        },
+      })
+        .then((response) => {
+          if (!response.ok) {
+            throw new Error("Server error");
+          } else {
+            return response.json();
+          }
+        })
+        .then((response) => {
+          if ("userPosts" in response) {
+            setPosts(response.userPosts);
+          }
+        })
+        .catch((error) => setPostsError(error.message))
+        .finally(() => setLoadingPostsFlag(false));
+    }, [url]);
+    return { loadingPostsFlag, postsError, posts };
+  }
   const { loadingFlag, error } = useAuth(
     "http://localhost:5000/api/author/auth/verification"
+  );
+  const { loadingPostsFlag, postsError, posts } = useFetchPostsOfUser(
+    "http://localhost:5000/api/author/posts"
   );
   if (loadingFlag) {
     return (
@@ -62,7 +93,26 @@ function Home() {
         </div>
       );
     } else {
-      return (
+      if (loadingPostsFlag) {
+        return (
+          <div>
+            <h1>Page for authors.</h1>
+            <div className="log-status">
+              <div className="logged-in">
+                Welcome, <i>{verificationResult.current.user.username}</i>.
+              </div>
+            </div>
+            <div className="new-post-container">
+              <Link to="/create-post">
+                <button className="new-post-button">Create new post.</button>
+              </Link>
+            </div>
+            <div className="posts">
+              <div className="posts-header">Loading...</div>
+            </div>
+          </div>
+        );
+      } else if (postsError) {
         <div>
           <h1>Page for authors.</h1>
           <div className="log-status">
@@ -76,10 +126,42 @@ function Home() {
             </Link>
           </div>
           <div className="posts">
-            <div className="posts-header">Your posts.</div>
+            <div className="posts-header">A server error occured.</div>
           </div>
-        </div>
-      );
+        </div>;
+      } else if (posts) {
+        return (
+          <div>
+            <h1>Page for authors.</h1>
+            <div className="log-status">
+              <div className="logged-in">
+                Welcome, <i>{verificationResult.current.user.username}</i>.
+              </div>
+            </div>
+            <div className="new-post-container">
+              <Link to="/create-post">
+                <button className="new-post-button">Create new post.</button>
+              </Link>
+            </div>
+            <div className="posts">
+              <div className="posts-header">Your posts.</div>
+              {posts.map((postItem) => {
+                const createdPostDate = new Date(postItem.dateOfCreation);
+                return (
+                  <div key={postItem.id} className="post-row">
+                    <div>{postItem.title}</div>
+                    <div>
+                      Created at: {createdPostDate.toLocaleDateString()}{" "}
+                      {createdPostDate.toLocaleTimeString()}
+                    </div>
+                    {!postItem.publishedFlag && <button>Publish</button>}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        );
+      }
     }
   }
 }

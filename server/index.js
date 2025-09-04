@@ -128,4 +128,28 @@ app.post("/api/author/posts", verifyToken, async (request, response) => {
   );
 });
 
+app.get("/api/author/posts", verifyToken, async (request, response) => {
+  jwt.verify(
+    request.token,
+    process.env.TOKEN_SECRET_KEY,
+    async (error, authData) => {
+      if (error) {
+        response.json({
+          message: "Access denied due to expired token.",
+        });
+      } else {
+        const user = authData.user;
+        const posts = await prisma.post.findMany({
+          where: {
+            authorId: user.id,
+          },
+        });
+        response.json({
+          userPosts: posts,
+        });
+      }
+    }
+  );
+});
+
 app.listen(PORT, () => console.log(`Server is listening on port ${PORT}`));
