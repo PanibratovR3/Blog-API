@@ -90,7 +90,7 @@ function CreatePost() {
   } else {
     return (
       <div>
-        <div className="create-post-header">Create new post</div>
+        <div className="post-header">Create new post</div>
         <div>
           <form onSubmit={handleSubmit}>
             <div className="form-row">
