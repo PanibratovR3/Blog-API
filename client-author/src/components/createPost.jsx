@@ -10,6 +10,8 @@ function CreatePost() {
     title: "",
     text: "",
   });
+  const [errorFlag, setErrorFlag] = useState(false);
+  const errorMessage = useRef(null);
   function useAuth(url) {
     const [loadingFlag, setLoadingFlag] = useState(true);
     const [error, setError] = useState(null);
@@ -55,8 +57,6 @@ function CreatePost() {
   };
   const handleSubmit = (event) => {
     event.preventDefault();
-    console.log(createPostFormData);
-    console.log(jwt);
     fetch("http://localhost:5000/api/author/posts", {
       method: "POST",
       headers: {
@@ -65,10 +65,24 @@ function CreatePost() {
       },
       body: JSON.stringify(createPostFormData),
     })
-      .then((response) => response.json())
-      .then((response) => console.log(response));
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error("Server error.");
+        }
+        return response.json();
+      })
+      .then(() => {
+        setCreatePostFormData({
+          title: "",
+          text: "",
+        });
+        navigate("/");
+      })
+      .catch(() => {
+        errorMessage.current = "Server error has occured.";
+        setErrorFlag(true);
+      });
   };
-  console.log(verificationStatus.current);
   if (loadingFlag) {
     return <p>Loading...</p>;
   } else if (error) {
@@ -111,6 +125,7 @@ function CreatePost() {
             </div>
           </form>
         </div>
+        <div className="error">{errorFlag && errorMessage.current}</div>
       </div>
     );
   }

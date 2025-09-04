@@ -104,20 +104,28 @@ app.post("/api/author/auth/sign-in", async (request, response) => {
 });
 
 app.post("/api/author/posts", verifyToken, async (request, response) => {
-  jwt.verify(request.token, process.env.TOKEN_SECRET_KEY, (error, authData) => {
-    if (error) {
-      response.json({
-        errorMessage: "Access denied due to expired token.",
-      });
-    } else {
-      console.log("Granted.");
-      const user = authData.user;
-      console.log(request.body);
-      const { title, text } = request.body;
-      console.log(user, title, text);
-      response.json({ message: "Success..." });
+  jwt.verify(
+    request.token,
+    process.env.TOKEN_SECRET_KEY,
+    async (error, authData) => {
+      if (error) {
+        response.json({
+          errorMessage: "Access denied due to expired token.",
+        });
+      } else {
+        const user = authData.user;
+        const { title, text } = request.body;
+        await prisma.post.create({
+          data: {
+            title: title,
+            text: text,
+            authorId: user.id,
+          },
+        });
+        response.json({ message: "Success..." });
+      }
     }
-  });
+  );
 });
 
 app.listen(PORT, () => console.log(`Server is listening on port ${PORT}`));
