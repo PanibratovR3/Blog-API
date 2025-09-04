@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import "../styles/home.css";
-import { data, Link } from "react-router-dom";
+import { Link } from "react-router-dom";
 
 function Home() {
   let jwtToken = localStorage.getItem("jwt") || "";
@@ -149,12 +149,26 @@ function Home() {
                 const createdPostDate = new Date(postItem.dateOfCreation);
                 return (
                   <div key={postItem.id} className="post-row">
-                    <div>{postItem.title}</div>
-                    <div>
-                      Created at: {createdPostDate.toLocaleDateString()}{" "}
-                      {createdPostDate.toLocaleTimeString()}
+                    <div className="post-title">
+                      <Link to={`/posts/${postItem.id}`}>{postItem.title}</Link>
                     </div>
-                    {!postItem.publishedFlag && <button>Publish</button>}
+                    <div className="post-dates">
+                      <div className="post-date-created">
+                        Created at: {createdPostDate.toLocaleDateString()}{" "}
+                        {createdPostDate.toLocaleTimeString()}
+                      </div>
+                      {postItem.dateOfModification && (
+                        <div className="post-date-updated">Updated at: </div>
+                      )}
+                      {postItem.dateOfPublication && (
+                        <div className="post-date-published">
+                          Published at:{" "}
+                        </div>
+                      )}
+                    </div>
+                    {!postItem.publishedFlag && (
+                      <button className="publish-post-button">Publish</button>
+                    )}
                   </div>
                 );
               })}

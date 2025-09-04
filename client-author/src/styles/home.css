@@ -43,3 +43,27 @@
     background-color: aqua;
     font-weight: bold;
 }
+
+.post-row {
+    display: flex; 
+    gap: 16px;
+    justify-content: center;
+}
+
+.post-row > div {
+    padding-top: 0.4em;
+    font-size: 1.2rem;
+}
+
+a:link, a:visited {
+    color: black;
+}
+
+a:hover {
+    text-decoration: none;
+}
+
+.publish-post-button {
+    background-color: lightgreen;
+    font-weight: bold;
+}
