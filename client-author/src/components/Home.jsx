@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import "../styles/home.css";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
+import PostItem from "./postItem";
 
 function Home() {
   let jwtToken = localStorage.getItem("jwt") || "";
   const verificationResult = useRef(null);
   const [errorPublishFlag, setErrorPublishFlag] = useState(false);
   const [errorDeleteFlag, setErrorDeleteFlag] = useState(false);
-  const navigate = useNavigate();
   function useAuth(url) {
     const [loadingFlag, setLoadingFlag] = useState(true);
     const [error, setError] = useState(null);
@@ -96,7 +96,7 @@ function Home() {
       })
       .catch(() => setErrorDeleteFlag(true));
   };
-  const handleLogOutClick = (event) => {
+  const handleLogOutClick = () => {
     localStorage.removeItem("jwt");
     window.location.reload();
   };
@@ -200,58 +200,13 @@ function Home() {
             <div className="posts">
               <div className="posts-header">Your posts.</div>
               {posts.map((postItem) => {
-                const createdPostDate = new Date(postItem.dateOfCreation);
                 return (
-                  <div key={postItem.id} className="post-row">
-                    {postItem.publishedFlag ? (
-                      <div className="post-title">{postItem.title}</div>
-                    ) : (
-                      <div className="post-title">
-                        <Link to={`/posts/${postItem.id}`}>
-                          {postItem.title}
-                        </Link>
-                      </div>
-                    )}
-                    <div className="post-dates">
-                      <div className="post-date-created">
-                        Created at: {createdPostDate.toLocaleDateString()}{" "}
-                        {createdPostDate.toLocaleTimeString()}
-                      </div>
-                      {postItem.dateOfModification && (
-                        <div className="post-date-updated">
-                          Updated at:{" "}
-                          {new Date(
-                            postItem.dateOfModification
-                          ).toLocaleDateString()}{" "}
-                          {new Date(
-                            postItem.dateOfModification
-                          ).toLocaleTimeString()}
-                        </div>
-                      )}
-                      {postItem.dateOfPublishing && (
-                        <div className="post-date-published">
-                          Published at:{" "}
-                          {new Date(
-                            postItem.dateOfPublishing
-                          ).toLocaleDateString()}
-                        </div>
-                      )}
-                    </div>
-                    {!postItem.publishedFlag && (
-                      <button
-                        className="publish-post-button"
-                        onClick={() => handlePublishClick(postItem.id)}
-                      >
-                        Publish
-                      </button>
-                    )}
-                    <button
-                      className="delete-post-button"
-                      onClick={() => handleDeleteClick(postItem.id)}
-                    >
-                      Delete
-                    </button>
-                  </div>
+                  <PostItem
+                    key={postItem.id}
+                    post={postItem}
+                    deleteHandler={handleDeleteClick}
+                    publishHandler={handlePublishClick}
+                  />
                 );
               })}
             </div>
