@@ -218,19 +218,18 @@ app.put(
           });
         } else {
           const { id } = request.params;
-          console.log("ID of post to publish: ", id);
-          response.json({
-            message: "Publishing...",
+          await prisma.post.update({
+            data: {
+              publishedFlag: true,
+              dateOfPublishing: new Date(),
+            },
+            where: {
+              id: Number(id),
+            },
           });
-          // await prisma.post.update({
-          //   data: {
-          //     publishedFlag: true,
-          //     dateOfPublishing: new Date(),
-          //   },
-          //   where: {
-          //     id: Number(id),
-          //   },
-          // });
+          response.json({
+            message: "Success!",
+          });
         }
       }
     );

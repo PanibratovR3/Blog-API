@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import "../styles/home.css";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 function Home() {
   let jwtToken = localStorage.getItem("jwt") || "";
   const verificationResult = useRef(null);
+  const [errorPublishFlag, setErrorPublishFlag] = useState(false);
+  const navigate = useNavigate();
   function useAuth(url) {
     const [loadingFlag, setLoadingFlag] = useState(true);
     const [error, setError] = useState(null);
@@ -55,6 +57,29 @@ function Home() {
     }, [url]);
     return { loadingPostsFlag, postsError, posts };
   }
+  const handlePublishClick = (id) => {
+    fetch(`http://localhost:5000/api/author/posts/publication/${id}`, {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${jwtToken}`,
+      },
+    })
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error("Server error.");
+        }
+        return response.json();
+      })
+      .then((response) => {
+        if ("errorMessage" in response) {
+          navigate("/");
+        } else {
+          window.location.reload();
+        }
+      })
+      .catch(() => setErrorPublishFlag(true));
+  };
   const { loadingFlag, error } = useAuth(
     "http://localhost:5000/api/author/auth/verification"
   );
@@ -149,9 +174,15 @@ function Home() {
                 const createdPostDate = new Date(postItem.dateOfCreation);
                 return (
                   <div key={postItem.id} className="post-row">
-                    <div className="post-title">
-                      <Link to={`/posts/${postItem.id}`}>{postItem.title}</Link>
-                    </div>
+                    {postItem.publishedFlag ? (
+                      <div className="post-title">{postItem.title}</div>
+                    ) : (
+                      <div className="post-title">
+                        <Link to={`/posts/${postItem.id}`}>
+                          {postItem.title}
+                        </Link>
+                      </div>
+                    )}
                     <div className="post-dates">
                       <div className="post-date-created">
                         Created at: {createdPostDate.toLocaleDateString()}{" "}
@@ -168,19 +199,31 @@ function Home() {
                           ).toLocaleTimeString()}
                         </div>
                       )}
-                      {postItem.dateOfPublication && (
+                      {postItem.dateOfPublishing && (
                         <div className="post-date-published">
                           Published at:{" "}
+                          {new Date(
+                            postItem.dateOfPublishing
+                          ).toLocaleDateString()}
                         </div>
                       )}
                     </div>
                     {!postItem.publishedFlag && (
-                      <button className="publish-post-button">Publish</button>
+                      <button
+                        className="publish-post-button"
+                        onClick={() => handlePublishClick(postItem.id)}
+                      >
+                        Publish
+                      </button>
                     )}
                     <button className="delete-post-button">Delete</button>
                   </div>
                 );
               })}
+            </div>
+            <div className="error publish">
+              {errorPublishFlag &&
+                "Server error has occurred during publishing."}
             </div>
           </div>
         );
