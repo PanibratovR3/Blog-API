@@ -72,12 +72,8 @@ function Home() {
         }
         return response.json();
       })
-      .then((response) => {
-        if ("errorMessage" in response) {
-          navigate("/");
-        } else {
-          window.location.reload();
-        }
+      .then(() => {
+        window.location.reload();
       })
       .catch(() => setErrorPublishFlag(true));
   };
@@ -95,14 +91,14 @@ function Home() {
         }
         return response.json();
       })
-      .then((response) => {
-        if ("errorMessage" in response) {
-          navigate("/");
-        } else {
-          window.location.reload();
-        }
+      .then(() => {
+        window.location.reload();
       })
       .catch(() => setErrorDeleteFlag(true));
+  };
+  const handleLogOutClick = (event) => {
+    localStorage.removeItem("jwt");
+    window.location.reload();
   };
   const { loadingFlag, error } = useAuth(
     "http://localhost:5000/api/author/auth/verification"
@@ -150,6 +146,9 @@ function Home() {
               <div className="logged-in">
                 Welcome, <i>{verificationResult.current.user.username}</i>.
               </div>
+              <button className="log-out-button" onClick={handleLogOutClick}>
+                Log out
+              </button>
             </div>
             <div className="new-post-container">
               <Link to="/create-post">
@@ -168,6 +167,9 @@ function Home() {
             <div className="logged-in">
               Welcome, <i>{verificationResult.current.user.username}</i>.
             </div>
+            <button className="log-out-button" onClick={handleLogOutClick}>
+              Log out
+            </button>
           </div>
           <div className="new-post-container">
             <Link to="/create-post">
@@ -186,6 +188,9 @@ function Home() {
               <div className="logged-in">
                 Welcome, <i>{verificationResult.current.user.username}</i>.
               </div>
+              <button className="log-out-button" onClick={handleLogOutClick}>
+                Log out
+              </button>
             </div>
             <div className="new-post-container">
               <Link to="/create-post">

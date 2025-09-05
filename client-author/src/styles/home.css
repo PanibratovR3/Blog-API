@@ -73,3 +73,8 @@ a:hover {
     color: white;
     font-weight: bold;
 }
+
+.log-out-button {
+    background-color: burlywood;
+    font-weight: bold;
+}
