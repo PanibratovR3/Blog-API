@@ -236,4 +236,24 @@ app.put(
   }
 );
 
+app.delete("/api/author/posts/:id", verifyToken, async (request, response) => {
+  jwt.verify(
+    request.token,
+    process.env.TOKEN_SECRET_KEY,
+    async (error, authData) => {
+      if (error) {
+        response.json({
+          errorMessage: "Access denied due to expired token.",
+        });
+      } else {
+        const { id } = request.params;
+        console.log("ID of post to delete:", id);
+        response.json({
+          message: "Deleting...",
+        });
+      }
+    }
+  );
+});
+
 app.listen(PORT, () => console.log(`Server is listening on port ${PORT}`));
