@@ -6,6 +6,7 @@ function Home() {
   let jwtToken = localStorage.getItem("jwt") || "";
   const verificationResult = useRef(null);
   const [errorPublishFlag, setErrorPublishFlag] = useState(false);
+  const [errorDeleteFlag, setErrorDeleteFlag] = useState(false);
   const navigate = useNavigate();
   function useAuth(url) {
     const [loadingFlag, setLoadingFlag] = useState(true);
@@ -48,8 +49,8 @@ function Home() {
           }
         })
         .then((response) => {
-          if ("userPosts" in response) {
-            setPosts(response.userPosts);
+          if ("authorPosts" in response) {
+            setPosts(response.authorPosts);
           }
         })
         .catch((error) => setPostsError(error.message))
@@ -79,6 +80,29 @@ function Home() {
         }
       })
       .catch(() => setErrorPublishFlag(true));
+  };
+  const handleDeleteClick = (id) => {
+    fetch(`http://localhost:5000/api/author/posts/${id}`, {
+      method: "DELETE",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${jwtToken}`,
+      },
+    })
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error("Server error.");
+        }
+        return response.json();
+      })
+      .then((response) => {
+        if ("errorMessage" in response) {
+          navigate("/");
+        } else {
+          window.location.reload();
+        }
+      })
+      .catch(() => setErrorDeleteFlag(true));
   };
   const { loadingFlag, error } = useAuth(
     "http://localhost:5000/api/author/auth/verification"
@@ -216,7 +240,12 @@ function Home() {
                         Publish
                       </button>
                     )}
-                    <button className="delete-post-button">Delete</button>
+                    <button
+                      className="delete-post-button"
+                      onClick={() => handleDeleteClick(postItem.id)}
+                    >
+                      Delete
+                    </button>
                   </div>
                 );
               })}
@@ -224,6 +253,9 @@ function Home() {
             <div className="error publish">
               {errorPublishFlag &&
                 "Server error has occurred during publishing."}
+            </div>
+            <div className="error publish">
+              {errorDeleteFlag && "Server error has occurred during deleting."}
             </div>
           </div>
         );

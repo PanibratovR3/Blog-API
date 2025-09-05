@@ -145,7 +145,7 @@ app.get("/api/author/posts", verifyToken, async (request, response) => {
           },
         });
         response.json({
-          userPosts: posts,
+          authorPosts: posts,
         });
       }
     }
@@ -247,9 +247,18 @@ app.delete("/api/author/posts/:id", verifyToken, async (request, response) => {
         });
       } else {
         const { id } = request.params;
-        console.log("ID of post to delete:", id);
+        await prisma.comment.deleteMany({
+          where: {
+            postId: Number(id),
+          },
+        });
+        await prisma.post.delete({
+          where: {
+            id: Number(id),
+          },
+        });
         response.json({
-          message: "Deleting...",
+          message: "Success.",
         });
       }
     }
