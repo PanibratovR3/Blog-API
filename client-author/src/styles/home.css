@@ -67,3 +67,9 @@ a:hover {
     background-color: lightgreen;
     font-weight: bold;
 }
+
+.delete-post-button {
+    background-color: crimson;
+    color: white;
+    font-weight: bold;
+}

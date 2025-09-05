@@ -177,6 +177,7 @@ function Home() {
                     {!postItem.publishedFlag && (
                       <button className="publish-post-button">Publish</button>
                     )}
+                    <button className="delete-post-button">Delete</button>
                   </div>
                 );
               })}
