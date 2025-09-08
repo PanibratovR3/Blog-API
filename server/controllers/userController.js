@@ -17,6 +17,35 @@ function verifyUser(request, response) {
   });
 }
 
+async function signUpUser(request, response) {
+  const { firstName, lastName, userName, password } = request.body;
+  const existingUser = await prismaConfig.prisma.user.findUnique({
+    where: {
+      username: userName,
+    },
+  });
+  if (existingUser !== null) {
+    response.json({
+      errorMessage: "New user already exists.",
+    });
+  } else {
+    const hashedPassword = await bcrypt.hash(password, 10);
+    await prismaConfig.prisma.user.create({
+      data: {
+        firstName: firstName,
+        lastName: lastName,
+        username: userName,
+        password: hashedPassword,
+        status: prismaConfig.Status.USER,
+      },
+    });
+    response.json({
+      message: "Success!",
+    });
+  }
+}
+
 module.exports = {
   verifyUser,
+  signUpUser,
 };
