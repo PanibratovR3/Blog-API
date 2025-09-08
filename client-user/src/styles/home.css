@@ -1,0 +1,25 @@
+.log-status, .sign-in-status {
+    display: flex;
+    gap: 8px;
+    padding: 7px 0;
+}
+
+.not-logged-in {
+    color: darkred;
+    padding-top: 0.6em;
+}
+
+.sign-in-button {
+    background-color:#b7b7d4;
+    font-weight: bold;
+}
+
+.sign-in-text {
+    padding-top: 0.6em;
+}
+
+.sign-up-button {
+    background-color: darkgreen;
+    color: white;
+    font-weight: bold;
+}
