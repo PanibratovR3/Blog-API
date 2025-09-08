@@ -63,7 +63,14 @@ async function signInUser(request, response) {
   if (!isUser) {
     return response.json({ errorMessage: "You are not a user!" });
   }
-  response.json({ message: "Signing in..." });
+  jwt.sign(
+    { user },
+    process.env.TOKEN_SECRET_KEY,
+    { expiresIn: "3h" },
+    (error, token) => {
+      response.json({ token });
+    }
+  );
 }
 
 module.exports = {

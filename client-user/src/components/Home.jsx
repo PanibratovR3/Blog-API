@@ -30,6 +30,10 @@ function Home() {
     }, [url]);
     return { verificationLoadingFlag, verificationError };
   }
+  const handleLogOutClick = () => {
+    localStorage.removeItem("jwt");
+    window.location.reload();
+  };
   const { verificationLoadingFlag, verificationError } = useVerification(
     "http://localhost:5000/api/user/auth/verification"
   );
@@ -62,6 +66,14 @@ function Home() {
               <button className="sign-up-button">Sign up</button>
             </Link>
           </div>
+        </div>
+      );
+    } else {
+      return (
+        <div>
+          <h1>Page for users.</h1>
+          <div>Welcome, {verificationStatus.current.user.username}</div>
+          <button onClick={handleLogOutClick}>Log out</button>
         </div>
       );
     }
