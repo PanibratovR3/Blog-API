@@ -1,0 +1,10 @@
+.sign-in-header {
+    text-align: center;
+    font-weight: bold;
+    font-size: 3rem;
+}
+
+.sign-in-button-submit {
+    background-color: darkgreen;
+    color: white;
+}
