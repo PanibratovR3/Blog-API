@@ -1,0 +1,12 @@
+.sign-up-header {
+    text-align: center;
+    font-weight: bold;
+    font-size: 3.7rem;
+}
+
+.form-row {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    padding: 5px 0;
+}

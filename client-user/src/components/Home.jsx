@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import "../styles/home.css";
 
 function Home() {
@@ -55,7 +56,9 @@ function Home() {
           </div>
           <div className="sign-in-status">
             <div className="sign-in-text">Don't have an account?</div>
-            <button className="sign-up-button">Sign up</button>
+            <Link to="/sign-up">
+              <button className="sign-up-button">Sign up</button>
+            </Link>
           </div>
         </div>
       );
