@@ -45,7 +45,29 @@ async function signUpUser(request, response) {
   }
 }
 
+async function signInUser(request, response) {
+  const { userName, password } = request.body;
+  const user = await prismaConfig.prisma.user.findUnique({
+    where: {
+      username: userName,
+    },
+  });
+  if (!user) {
+    return response.json({ errorMessage: "Username does not exist!" });
+  }
+  const match = await bcrypt.compare(password, user.password);
+  if (!match) {
+    return response.json({ errorMessage: "Incorrect password!" });
+  }
+  const isUser = user.status === prismaConfig.Status.USER;
+  if (!isUser) {
+    return response.json({ errorMessage: "You are not a user!" });
+  }
+  response.json({ message: "Signing in..." });
+}
+
 module.exports = {
   verifyUser,
   signUpUser,
+  signInUser,
 };
