@@ -73,8 +73,35 @@ async function signInUser(request, response) {
   );
 }
 
+async function getPublishedPosts(request, response) {
+  jwt.verify(
+    request.token,
+    process.env.TOKEN_SECRET_KEY,
+    async (error, authData) => {
+      if (error) {
+        response.json({
+          message: "Access denied due to expired token.",
+        });
+      } else {
+        const publishedPosts = await prismaConfig.prisma.post.findMany({
+          where: {
+            publishedFlag: true,
+          },
+          include: {
+            author: true,
+          },
+        });
+        response.json({
+          publishedPosts,
+        });
+      }
+    }
+  );
+}
+
 module.exports = {
   verifyUser,
   signUpUser,
   signInUser,
+  getPublishedPosts,
 };

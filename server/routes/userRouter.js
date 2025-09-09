@@ -7,4 +7,5 @@ const userRouter = Router();
 userRouter.get("/auth/verification", verifyToken, userController.verifyUser);
 userRouter.post("/auth/sign-up", userController.signUpUser);
 userRouter.post("/auth/sign-in", userController.signInUser);
+userRouter.get("/posts", verifyToken, userController.getPublishedPosts);
 module.exports = userRouter;
