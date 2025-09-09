@@ -5,6 +5,7 @@ import "../styles/home.css";
 function Home() {
   const jwt = localStorage.getItem("jwt") || "";
   const verificationStatus = useRef(null);
+  const [publishedPosts, setPublishedPosts] = useState(null);
   function useVerification(url) {
     const [verificationLoadingFlag, setVerificationLoadingFlag] =
       useState(true);
@@ -30,6 +31,31 @@ function Home() {
     }, [url]);
     return { verificationLoadingFlag, verificationError };
   }
+  function useFetchPublishedPosts(url) {
+    const [publishedPostsLoadingFlag, setPublishedPostsLoadingFlag] =
+      useState(true);
+    const [publishedPostsError, setPublishedPostsError] = useState(null);
+    useEffect(() => {
+      fetch(url, {
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${jwt}`,
+        },
+      })
+        .then((response) => {
+          if (!response.ok) {
+            throw new Error("Server error.");
+          }
+          return response.json();
+        })
+        .then((response) => {
+          setPublishedPosts(response.publishedPosts);
+        })
+        .catch((error) => setPublishedPostsError(error.message))
+        .finally(() => setPublishedPostsLoadingFlag(false));
+    }, [url]);
+    return { publishedPostsLoadingFlag, publishedPostsError };
+  }
   const handleLogOutClick = () => {
     localStorage.removeItem("jwt");
     window.location.reload();
@@ -37,6 +63,8 @@ function Home() {
   const { verificationLoadingFlag, verificationError } = useVerification(
     "http://localhost:5000/api/user/auth/verification"
   );
+  const { publishedPostsLoadingFlag, publishedPostsError } =
+    useFetchPublishedPosts("http://localhost:5000/api/user/posts/");
   if (verificationLoadingFlag) {
     return (
       <div>
@@ -69,19 +97,77 @@ function Home() {
         </div>
       );
     } else {
-      return (
-        <div>
-          <h1>Page for users.</h1>
-          <div className="log-status">
-            <div className="logged-in">
-              Welcome, {verificationStatus.current.user.username}
+      if (publishedPostsLoadingFlag) {
+        return (
+          <div>
+            <h1>Page for users.</h1>
+            <div className="log-status">
+              <div className="logged-in">
+                Welcome, {verificationStatus.current.user.username}
+              </div>
+              <button onClick={handleLogOutClick} className="log-out-button">
+                Log out
+              </button>
             </div>
-            <button onClick={handleLogOutClick} className="log-out-button">
-              Log out
-            </button>
+            <p>Loading...</p>
           </div>
-        </div>
-      );
+        );
+      } else if (publishedPostsError) {
+        return (
+          <div>
+            <h1>Page for users.</h1>
+            <div className="log-status">
+              <div className="logged-in">
+                Welcome, {verificationStatus.current.user.username}
+              </div>
+              <button onClick={handleLogOutClick} className="log-out-button">
+                Log out
+              </button>
+            </div>
+            <p>A server has occured during the fetching posts.</p>
+          </div>
+        );
+      } else {
+        console.log(publishedPosts);
+        return (
+          <div>
+            <h1>Page for users.</h1>
+            <div className="log-status">
+              <div className="logged-in">
+                Welcome, {verificationStatus.current.user.username}
+              </div>
+              <button onClick={handleLogOutClick} className="log-out-button">
+                Log out
+              </button>
+            </div>
+            <div className="published-posts-container">
+              <div className="published-posts-header">Posts</div>
+              {publishedPosts.map((publishedPostItem) => {
+                const dateOfPublishing = new Date(
+                  publishedPostItem.dateOfPublishing
+                );
+                return (
+                  <div
+                    key={publishedPostItem.id}
+                    className="published-posts-item-container"
+                  >
+                    <div className="published-posts-item-title">
+                      <b>{publishedPostItem.title}</b> by{" "}
+                      <i>
+                        {publishedPostItem.author.firstName}{" "}
+                        {publishedPostItem.author.lastName}
+                      </i>
+                    </div>
+                    <div className="date-publishing">
+                      Published: {dateOfPublishing.toLocaleDateString()}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        );
+      }
     }
   }
 }

@@ -33,3 +33,21 @@
     background-color: burlywood;
     font-weight: bold;
 }
+
+.published-posts-header {
+    font-weight: bold;
+    padding: 20px;
+    font-size: 2.2rem;
+}
+
+.published-posts-item-container {
+    padding: 10px 30px;
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    font-size: 1.8rem;
+}
+
+.date-publishing {
+    color: #4d4b4b;
+}
