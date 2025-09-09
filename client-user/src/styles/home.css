@@ -23,3 +23,13 @@
     color: white;
     font-weight: bold;
 }
+
+.logged-in {
+    color: darkblue;
+    font-size: 2rem;
+}
+
+.log-out-button {
+    background-color: burlywood;
+    font-weight: bold;
+}

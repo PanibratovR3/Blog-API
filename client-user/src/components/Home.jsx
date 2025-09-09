@@ -72,8 +72,14 @@ function Home() {
       return (
         <div>
           <h1>Page for users.</h1>
-          <div>Welcome, {verificationStatus.current.user.username}</div>
-          <button onClick={handleLogOutClick}>Log out</button>
+          <div className="log-status">
+            <div className="logged-in">
+              Welcome, {verificationStatus.current.user.username}
+            </div>
+            <button onClick={handleLogOutClick} className="log-out-button">
+              Log out
+            </button>
+          </div>
         </div>
       );
     }
