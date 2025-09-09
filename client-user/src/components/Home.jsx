@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import "../styles/home.css";
+import PostItem from "./postItem";
 
 function Home() {
   const jwt = localStorage.getItem("jwt") || "";
@@ -128,7 +129,6 @@ function Home() {
           </div>
         );
       } else {
-        console.log(publishedPosts);
         return (
           <div>
             <h1>Page for users.</h1>
@@ -143,25 +143,11 @@ function Home() {
             <div className="published-posts-container">
               <div className="published-posts-header">Posts</div>
               {publishedPosts.map((publishedPostItem) => {
-                const dateOfPublishing = new Date(
-                  publishedPostItem.dateOfPublishing
-                );
                 return (
-                  <div
+                  <PostItem
+                    post={publishedPostItem}
                     key={publishedPostItem.id}
-                    className="published-posts-item-container"
-                  >
-                    <div className="published-posts-item-title">
-                      <b>{publishedPostItem.title}</b> by{" "}
-                      <i>
-                        {publishedPostItem.author.firstName}{" "}
-                        {publishedPostItem.author.lastName}
-                      </i>
-                    </div>
-                    <div className="date-publishing">
-                      Published: {dateOfPublishing.toLocaleDateString()}
-                    </div>
-                  </div>
+                  />
                 );
               })}
             </div>
