@@ -137,7 +137,10 @@ function Home() {
           </div>
         </div>
       );
-    } else {
+    } else if (
+      verificationResult.current.user &&
+      verificationResult.current.user.status === "AUTHOR"
+    ) {
       if (loadingPostsFlag) {
         return (
           <div>
