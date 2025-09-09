@@ -33,3 +33,7 @@
     background-color: burlywood;
     font-weight: bold;
 }
+
+a:link, a:visited {
+    color: black;
+};

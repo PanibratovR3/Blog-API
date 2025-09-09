@@ -1,0 +1,47 @@
+.post-title {
+    text-align: center;
+    font-weight: bold;
+    font-size: 4rem;
+}
+
+.post-author {
+    text-align: center;
+    font-weight: bold;
+    font-style: italic;
+    font-size: 2.3rem;
+}
+
+.post-date {
+    text-align: center;
+    font-style: italic;
+    font-size: 2.1rem;
+}
+
+.post-container {
+    display: grid;
+    grid-template-columns: 1fr 7fr 1fr;
+}
+
+.post-text {
+    font-size: 2.5rem;
+    padding: 20px;
+}
+
+.comments-header {
+    font-size: 1.5rem;
+    font-weight: bold;
+    padding: 10px;
+}
+
+.comment-text {
+    resize: none;
+    min-width: 50vw;
+    min-height: 5vh;
+    font-size: 1.5rem;
+}
+
+.comment-submit {
+    background-color: darkcyan;
+    color: white;
+    font-weight: bold;
+}

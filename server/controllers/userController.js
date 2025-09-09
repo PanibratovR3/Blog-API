@@ -99,9 +99,31 @@ async function getPublishedPosts(request, response) {
   );
 }
 
+async function getPostById(request, response) {
+  const { id } = request.params;
+  const post = await prismaConfig.prisma.post.findUnique({
+    where: {
+      id: Number(id),
+    },
+    include: {
+      author: true,
+    },
+  });
+  const comments = await prismaConfig.prisma.comment.findMany({
+    where: {
+      postId: Number(id),
+    },
+    include: {
+      author: true,
+    },
+  });
+  response.json({ post, comments });
+}
+
 module.exports = {
   verifyUser,
   signUpUser,
   signInUser,
   getPublishedPosts,
+  getPostById,
 };

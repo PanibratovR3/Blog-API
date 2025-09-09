@@ -8,4 +8,6 @@ userRouter.get("/auth/verification", verifyToken, userController.verifyUser);
 userRouter.post("/auth/sign-up", userController.signUpUser);
 userRouter.post("/auth/sign-in", userController.signInUser);
 userRouter.get("/posts", verifyToken, userController.getPublishedPosts);
+userRouter.get("/posts/:id", userController.getPostById);
+
 module.exports = userRouter;
