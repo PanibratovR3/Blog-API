@@ -24,4 +24,11 @@
 .edit-post-button {
     background-color: gold;
     font-weight: bold;
+    height: 100%;
+}
+
+.unpublish-post-button {
+    background-color: blueviolet;
+    color: white;
+    font-weight: bold;
 }

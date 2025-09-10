@@ -214,17 +214,17 @@ async function unpublishPost(request, response) {
         response.json({ errorMessage: "Access denied due to expired token." });
       } else {
         const { id } = request.params;
-        // await prismaConfig.prisma.post.update({
-        //   data: {
-        //     publishedFlag: false,
-        //   },
-        //   where: {
-        //     id: Number(id),
-        //   },
-        // });
-        // response.json({
-        //   message: "Success!",
-        // });
+        await prismaConfig.prisma.post.update({
+          data: {
+            publishedFlag: false,
+          },
+          where: {
+            id: Number(id),
+          },
+        });
+        response.json({
+          message: "Success!",
+        });
       }
     }
   );

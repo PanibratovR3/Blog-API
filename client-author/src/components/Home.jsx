@@ -77,6 +77,25 @@ function Home() {
       })
       .catch(() => setErrorPublishFlag(true));
   };
+  const handleUnPublishClick = (id) => {
+    fetch(`http://localhost:5000/api/author/posts/un-publication/${id}`, {
+      method: "PUT",
+      headers: {
+        "Content-Type": "applicaiton/json",
+        Authorization: `Bearer ${jwtToken}`,
+      },
+    })
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error("Server error.");
+        }
+        return response.json();
+      })
+      .then(() => {
+        window.location.reload();
+      })
+      .catch(() => setErrorPublishFlag(true));
+  };
   const handleDeleteClick = (id) => {
     fetch(`http://localhost:5000/api/author/posts/${id}`, {
       method: "DELETE",
@@ -209,6 +228,7 @@ function Home() {
                     post={postItem}
                     deleteHandler={handleDeleteClick}
                     publishHandler={handlePublishClick}
+                    unPublishHandler={handleUnPublishClick}
                   />
                 );
               })}

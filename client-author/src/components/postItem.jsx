@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import "../styles/postItem.css";
-function PostItem({ post, deleteHandler, publishHandler }) {
+function PostItem({ post, deleteHandler, publishHandler, unPublishHandler }) {
   const createdPostDate = new Date(post.dateOfCreation);
   return (
     <div key={post.id} className="post-row">
@@ -27,12 +27,19 @@ function PostItem({ post, deleteHandler, publishHandler }) {
           <button className="edit-post-button">Edit post</button>
         </Link>
       )}
-      {!post.publishedFlag && (
+      {!post.publishedFlag ? (
         <button
           className="publish-post-button"
           onClick={() => publishHandler(post.id)}
         >
           Publish
+        </button>
+      ) : (
+        <button
+          className="unpublish-post-button"
+          onClick={() => unPublishHandler(post.id)}
+        >
+          Cancel publication
         </button>
       )}
       <button
