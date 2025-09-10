@@ -26,5 +26,10 @@ authorRouter.put(
   authorController.unpublishPost
 );
 authorRouter.delete("/posts/:id", verifyToken, authorController.deletePost);
+authorRouter.get(
+  "/posts/:id/comments",
+  verifyToken,
+  authorController.getPostWithComments
+);
 
 module.exports = authorRouter;

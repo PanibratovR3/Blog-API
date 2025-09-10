@@ -4,6 +4,7 @@ import SignUp from "./components/signUp.jsx";
 import SignIn from "./components/signIn.jsx";
 import CreatePost from "./components/createPost.jsx";
 import UpdatePost from "./components/updatePost.jsx";
+import ViewPost from "./components/viewPost.jsx";
 // import { useEffect } from "react";
 // import { useRef } from "react";
 // import { useState } from "react";
@@ -29,6 +30,10 @@ function App() {
     {
       path: "/posts/edit-mode/:id",
       element: <UpdatePost />,
+    },
+    {
+      path: "/posts/view-mode/:id",
+      element: <ViewPost />,
     },
   ]);
   return <RouterProvider router={router} />;

@@ -4,7 +4,13 @@ function PostItem({ post, deleteHandler, publishHandler, unPublishHandler }) {
   const createdPostDate = new Date(post.dateOfCreation);
   return (
     <div key={post.id} className="post-row">
-      <div className="post-title">{post.title}</div>
+      <div className="post-title">
+        {post.publishedFlag ? (
+          <Link to={`/posts/view-mode/${post.id}`}>{post.title}</Link>
+        ) : (
+          post.title
+        )}
+      </div>
       <div className="post-dates">
         <div className="post-date-created">
           Created at: {createdPostDate.toLocaleDateString()}{" "}

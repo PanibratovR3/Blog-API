@@ -1,0 +1,59 @@
+.view-post-header {
+    text-align: center;
+    font-weight: bold;
+    font-size: 3rem;
+}
+
+.view-post-author {
+    text-align: center;
+    font-weight: bold;
+    font-size: 2rem;
+}
+
+.view-post-text-container {
+    display: grid;
+    grid-template-columns: 1fr 5fr 1fr;
+}
+
+.view-post-text {
+    font-size: 2.3rem;
+    text-align: justify;
+}
+
+.view-post-comments-header {
+    font-weight: bold;
+    font-size: 1.5rem;
+}
+
+
+.comment-item {
+    border-bottom: 2px double black;
+}
+
+.comment-item-author {
+    font-weight: bold;
+    font-size: 1.1rem;
+    font-style: italic;
+}
+
+.comment-item-date {
+    font-style: italic;
+    font-size: 1.3rem;
+}
+
+.comment-item-text {
+    font-size: 1.2rem;
+    padding: 20px;
+}
+
+.comment-item-options {
+    display: flex;
+    justify-content: flex-end;
+    padding: 20px 0;
+}
+
+.delete-comment-button {
+    background-color:maroon;
+    color: white;
+    font-weight: bold;
+}

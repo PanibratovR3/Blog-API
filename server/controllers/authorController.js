@@ -259,6 +259,42 @@ async function deletePost(request, response) {
   );
 }
 
+async function getPostWithComments(request, response) {
+  jwt.verify(
+    request.token,
+    process.env.TOKEN_SECRET_KEY,
+    async (error, authData) => {
+      if (error) {
+        response.json({
+          errorMessage: "Access denied due to expired token.",
+        });
+      } else {
+        const { id } = request.params;
+        const post = await prismaConfig.prisma.post.findUnique({
+          where: {
+            id: Number(id),
+          },
+          include: {
+            author: true,
+          },
+        });
+        const comments = await prismaConfig.prisma.comment.findMany({
+          where: {
+            postId: Number(id),
+          },
+          include: {
+            author: true,
+          },
+        });
+        response.json({
+          post,
+          comments,
+        });
+      }
+    }
+  );
+}
+
 module.exports = {
   signUpAuthor,
   verifyAuthor,
@@ -270,4 +306,5 @@ module.exports = {
   publishPost,
   unpublishPost,
   deletePost,
+  getPostWithComments,
 };
