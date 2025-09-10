@@ -133,17 +133,13 @@ async function createComment(request, response) {
         const { id } = request.params;
         const { text } = request.body;
         const user = authData.user;
-        console.log("ID of post: ", id);
-        console.log("ID of author of comment (user): ", user.id);
-        console.log("Text of comment: ", text);
-        console.log("User: ", user);
-        // await prismaConfig.prisma.comment.create({
-        //   data: {
-        //     text: text,
-        //     authorId: Number(user.id),
-        //     postId: Number(id)
-        //   }
-        // })
+        await prismaConfig.prisma.comment.create({
+          data: {
+            text: text,
+            authorId: Number(user.id),
+            postId: Number(id),
+          },
+        });
         response.json({
           message: "Posting new comment...",
         });

@@ -1,4 +1,4 @@
-import { useParams } from "react-router-dom";
+import { useParams, useNavigate } from "react-router-dom";
 import { useEffect, useState, useRef } from "react";
 import "../styles/post.css";
 
@@ -9,11 +9,42 @@ function Post() {
   const [commentFormData, setCommentFormData] = useState({
     text: "",
   });
+  const errorMessage = useRef(null);
+  const navigate = useNavigate();
+  const [errorFlag, setErrorFlag] = useState(false);
   const handleCommentTextInputChange = (event) => {
     setCommentFormData({
       ...commentFormData,
       text: event.target.value,
     });
+  };
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    fetch(`http://localhost:5000/api/user/posts/${id}/comments/`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${jwt}`,
+      },
+      body: JSON.stringify(commentFormData),
+    })
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error("Server error.");
+        }
+        return response.json();
+      })
+      .then((response) => {
+        if ("errorMessage" in response) {
+          navigate("/");
+        } else {
+          window.location.reload();
+        }
+      })
+      .catch(() => {
+        errorMessage.current = "A server error has occurred.";
+        setErrorFlag(true);
+      });
   };
   function useFetchPostById(url) {
     const [postData, setPostData] = useState(null);
@@ -116,12 +147,13 @@ function Post() {
             <div className="central-column">
               <div className="post-text">{postData.post.text}</div>
               <hr />
+              <div className="error">{errorFlag && errorMessage.current}</div>
               <div className="comments-header">
                 Comments: ({postData.comments.length})
               </div>
               <div className="comments-container">
                 {verificationStatus.current.id && (
-                  <form>
+                  <form onSubmit={handleSubmit}>
                     <div className="form-row">
                       <label htmlFor="text">Text of commentary:</label>
                       <textarea
