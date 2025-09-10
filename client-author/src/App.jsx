@@ -27,7 +27,7 @@ function App() {
       element: <CreatePost />,
     },
     {
-      path: "/posts/:id",
+      path: "/posts/edit-mode/:id",
       element: <UpdatePost />,
     },
   ]);
