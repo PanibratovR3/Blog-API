@@ -45,3 +45,18 @@
     color: white;
     font-weight: bold;
 }
+
+.comment-item-author {
+    font-size: 1.5rem;
+}
+
+.comment-item-date {
+    font-weight: normal;
+    font-style: italic;
+}
+
+.comment-item-text {
+    font-weight: normal;
+    padding: 20px;
+    font-size: 1.5rem;
+}

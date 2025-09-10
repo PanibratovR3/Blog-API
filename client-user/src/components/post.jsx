@@ -150,6 +150,27 @@ function Post() {
               <div className="error">{errorFlag && errorMessage.current}</div>
               <div className="comments-header">
                 Comments: ({postData.comments.length})
+                <div className="comments-list">
+                  {postData.comments.map((commentItem) => {
+                    const dateOfCreation = new Date(commentItem.dateOfCreation);
+                    return (
+                      <div key={commentItem.id} className="comment-item">
+                        <div className="comment-item-author">
+                          {commentItem.author.firstName}{" "}
+                          {commentItem.author.lastName} (
+                          {commentItem.author.username})
+                        </div>
+                        <div className="comment-item-date">
+                          {dateOfCreation.toLocaleDateString()}{" "}
+                          {dateOfCreation.toLocaleTimeString()}
+                        </div>
+                        <div className="comment-item-text">
+                          {commentItem.text}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
               </div>
               <div className="comments-container">
                 {verificationStatus.current.id && (
