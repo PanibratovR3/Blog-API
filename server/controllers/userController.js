@@ -120,10 +120,43 @@ async function getPostById(request, response) {
   response.json({ post, comments });
 }
 
+async function createComment(request, response) {
+  jwt.verify(
+    request.token,
+    process.env.TOKEN_SECRET_KEY,
+    async (error, authData) => {
+      if (error) {
+        response.json({
+          errorMessage: "Access denied due to expired token.",
+        });
+      } else {
+        const { id } = request.params;
+        const { text } = request.body;
+        const user = authData.user;
+        console.log("ID of post: ", id);
+        console.log("ID of author of comment (user): ", user.id);
+        console.log("Text of comment: ", text);
+        console.log("User: ", user);
+        // await prismaConfig.prisma.comment.create({
+        //   data: {
+        //     text: text,
+        //     authorId: Number(user.id),
+        //     postId: Number(id)
+        //   }
+        // })
+        response.json({
+          message: "Posting new comment...",
+        });
+      }
+    }
+  );
+}
+
 module.exports = {
   verifyUser,
   signUpUser,
   signInUser,
   getPublishedPosts,
   getPostById,
+  createComment,
 };
