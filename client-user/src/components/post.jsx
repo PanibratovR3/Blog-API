@@ -6,6 +6,15 @@ function Post() {
   const { id } = useParams();
   const verificationStatus = useRef();
   const jwt = localStorage.getItem("jwt") || "";
+  const [commentFormData, setCommentFormData] = useState({
+    text: "",
+  });
+  const handleCommentTextInputChange = (event) => {
+    setCommentFormData({
+      ...commentFormData,
+      text: event.target.value,
+    });
+  };
   function useFetchPostById(url) {
     const [postData, setPostData] = useState(null);
     const [errorPostData, setErrorPostData] = useState(null);
@@ -120,6 +129,7 @@ function Post() {
                         id="text"
                         required
                         className="comment-text"
+                        onChange={handleCommentTextInputChange}
                       ></textarea>
                     </div>
                     <div className="form-row">
