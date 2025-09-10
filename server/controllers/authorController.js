@@ -205,6 +205,31 @@ async function publishPost(request, response) {
   );
 }
 
+async function unpublishPost(request, response) {
+  jwt.verify(
+    request.token,
+    process.env.TOKEN_SECRET_KEY,
+    async (error, authData) => {
+      if (error) {
+        response.json({ errorMessage: "Access denied due to expired token." });
+      } else {
+        const { id } = request.params;
+        // await prismaConfig.prisma.post.update({
+        //   data: {
+        //     publishedFlag: false,
+        //   },
+        //   where: {
+        //     id: Number(id),
+        //   },
+        // });
+        // response.json({
+        //   message: "Success!",
+        // });
+      }
+    }
+  );
+}
+
 async function deletePost(request, response) {
   jwt.verify(
     request.token,
@@ -243,5 +268,6 @@ module.exports = {
   getPostByID,
   updatePost,
   publishPost,
+  unpublishPost,
   deletePost,
 };

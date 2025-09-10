@@ -20,6 +20,11 @@ authorRouter.put(
   verifyToken,
   authorController.publishPost
 );
+authorRouter.put(
+  "/posts/un-publication/:id",
+  verifyToken,
+  authorController.unpublishPost
+);
 authorRouter.delete("/posts/:id", verifyToken, authorController.deletePost);
 
 module.exports = authorRouter;
