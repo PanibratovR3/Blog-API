@@ -1,4 +1,4 @@
-import { useParams, useNavigate } from "react-router-dom";
+import { useParams, useNavigate, Link } from "react-router-dom";
 import "../styles/updatePost.css";
 import { useState, useEffect, useRef } from "react";
 
@@ -102,7 +102,13 @@ function UpdatePost() {
   } else {
     return (
       <div>
+        <div className="to-home-container">
+          <Link to={"/"}>
+            <button className="to-home-button">To main page</button>
+          </Link>
+        </div>
         <div className="post-header">Update post</div>
+
         <div>
           <form onSubmit={handleSubmit}>
             <div className="form-row">

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import "../styles/createPost.css";
 
 function CreatePost() {
@@ -90,6 +90,11 @@ function CreatePost() {
   } else {
     return (
       <div>
+        <div className="to-home-container">
+          <Link to={"/"}>
+            <button className="to-home-button">To main page</button>
+          </Link>
+        </div>
         <div className="post-header">Create new post</div>
         <div>
           <form onSubmit={handleSubmit}>

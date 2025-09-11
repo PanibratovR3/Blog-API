@@ -1,6 +1,6 @@
 import "../styles/signUp.css";
 import { useState, useRef } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 
 function SignUp() {
   const [errorFlag, setErrorFlag] = useState(false);
@@ -64,6 +64,11 @@ function SignUp() {
   };
   return (
     <div>
+      <div className="to-home-container">
+        <Link to={"/"}>
+          <button className="to-home-button">To main page</button>
+        </Link>
+      </div>
       <div className="sign-up-header">Sign up</div>
       <div>
         <form onSubmit={handleSignUpSubmit}>

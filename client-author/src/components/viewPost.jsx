@@ -1,4 +1,4 @@
-import { useParams, useNavigate } from "react-router-dom";
+import { useParams, useNavigate, Link } from "react-router-dom";
 import { useState, useEffect, useRef } from "react";
 import "../styles/viewPost.css";
 
@@ -85,6 +85,11 @@ function ViewPost() {
   } else {
     return (
       <div>
+        <div className="to-home-container">
+          <Link to={"/"}>
+            <button className="to-home-button">To main page</button>
+          </Link>
+        </div>
         <div className="view-post-header">{data.post.title}</div>
         <div className="view-post-author">
           By {data.post.author.firstName} {data.post.author.lastName} (
