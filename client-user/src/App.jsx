@@ -1,5 +1,5 @@
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
-import Home from "./components/Home";
+import Home from "./components/home";
 import SignUp from "./components/signUp";
 import SignIn from "./components/signIn";
 import Post from "./components/post";
