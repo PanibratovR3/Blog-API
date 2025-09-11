@@ -4,7 +4,7 @@ import { useState, useEffect, useRef } from "react";
 
 function UpdatePost() {
   const { id } = useParams();
-  const jwtToken = localStorage.getItem("jwt") || "";
+  const jwtToken = localStorage.getItem("jwt_author") || "";
   const navigate = useNavigate();
   const [updatePostFormData, setUpdatePostFormData] = useState({
     title: "",

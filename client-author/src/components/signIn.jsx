@@ -42,7 +42,7 @@ function SignIn() {
           errorMessage.current = response.error;
           setErrorFlag(true);
         } else {
-          localStorage.setItem("jwt", response.token);
+          localStorage.setItem("jwt_author", response.token);
           setSignInData({
             userName: "",
             password: "",

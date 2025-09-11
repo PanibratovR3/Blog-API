@@ -5,7 +5,7 @@ import "../styles/viewPost.css";
 function ViewPost() {
   const { id } = useParams();
   const navigate = useNavigate();
-  const jwt = localStorage.getItem("jwt") || "";
+  const jwt = localStorage.getItem("jwt_author") || "";
   const [deleteErrorFlag, setDeleteErrorFlag] = useState(false);
   const deleteErrorMessage = useRef(null);
   function useFetchPostWithComments(url) {

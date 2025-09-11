@@ -4,7 +4,7 @@ import "../styles/createPost.css";
 
 function CreatePost() {
   const verificationStatus = useRef(null);
-  const jwt = localStorage.getItem("jwt") || "";
+  const jwt = localStorage.getItem("jwt_author") || "";
   const navigate = useNavigate();
   const [createPostFormData, setCreatePostFormData] = useState({
     title: "",

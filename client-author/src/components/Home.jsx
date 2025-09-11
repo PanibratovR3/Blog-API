@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import PostItem from "./postItem";
 
 function Home() {
-  let jwtToken = localStorage.getItem("jwt") || "";
+  let jwtToken = localStorage.getItem("jwt_author") || "";
   const verificationResult = useRef(null);
   const [errorPublishFlag, setErrorPublishFlag] = useState(false);
   const [errorDeleteFlag, setErrorDeleteFlag] = useState(false);
@@ -116,7 +116,7 @@ function Home() {
       .catch(() => setErrorDeleteFlag(true));
   };
   const handleLogOutClick = () => {
-    localStorage.removeItem("jwt");
+    localStorage.removeItem("jwt_author");
     window.location.reload();
   };
   const { loadingFlag, error } = useAuth(
