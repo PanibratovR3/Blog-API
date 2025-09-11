@@ -60,3 +60,10 @@
     padding: 20px;
     font-size: 1.5rem;
 }
+
+.to-home-button {
+    background-color: dimgray;
+    color: white;
+    font-weight: bold;
+    margin: 20px;
+}

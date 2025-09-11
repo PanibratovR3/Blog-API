@@ -1,4 +1,4 @@
-import { useParams, useNavigate } from "react-router-dom";
+import { useParams, useNavigate, Link } from "react-router-dom";
 import { useEffect, useState, useRef } from "react";
 import "../styles/post.css";
 
@@ -134,6 +134,11 @@ function Post() {
       const dateOfPublishing = new Date(postData.post.dateOfPublishing);
       return (
         <div>
+          <div className="to-home-container">
+            <Link to={"/"}>
+              <button className="to-home-button">To main page</button>
+            </Link>
+          </div>
           <div className="post-title">{postData.post.title}</div>
           <div className="post-author">
             Author: {postData.post.author.firstName}{" "}

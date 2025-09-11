@@ -1,5 +1,5 @@
 import { useState, useRef } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import "../styles/signIn.css";
 
 function SignIn() {
@@ -53,6 +53,11 @@ function SignIn() {
   };
   return (
     <div>
+      <div className="to-home-container">
+        <Link to={"/"}>
+          <button className="to-home-button">To main page</button>
+        </Link>
+      </div>
       <div className="sign-in-header">Sign in</div>
       <div>
         <form onSubmit={handleSignInSubmit}>
