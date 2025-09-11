@@ -6,9 +6,6 @@ import CreatePost from "./components/createPost.jsx";
 import UpdatePost from "./components/updatePost.jsx";
 import ViewPost from "./components/viewPost.jsx";
 import ErrorComponent from "./components/error.jsx";
-// import { useEffect } from "react";
-// import { useRef } from "react";
-// import { useState } from "react";
 
 function App() {
   const router = createBrowserRouter([
