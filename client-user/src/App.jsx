@@ -3,12 +3,14 @@ import Home from "./components/Home";
 import SignUp from "./components/signUp";
 import SignIn from "./components/signIn";
 import Post from "./components/post";
+import ErrorComponent from "./components/error";
 
 function App() {
   const router = createBrowserRouter([
     {
       path: "/",
       element: <Home />,
+      errorElement: <ErrorComponent />,
     },
     {
       path: "/sign-up",
