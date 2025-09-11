@@ -4,7 +4,7 @@ import { useState, useEffect, useRef } from "react";
 
 function UpdatePost() {
   const { id } = useParams();
-  const jwtToken = localStorage.getItem("jwt_author") || "";
+  const jwt = localStorage.getItem("jwt_author") || "";
   const navigate = useNavigate();
   const [updatePostFormData, setUpdatePostFormData] = useState({
     title: "",
@@ -19,7 +19,7 @@ function UpdatePost() {
       fetch(url, {
         headers: {
           "Content-Type": "application/json",
-          Authorization: `Bearer ${jwtToken}`,
+          Authorization: `Bearer ${jwt}`,
         },
       })
         .then((response) => {
@@ -62,7 +62,7 @@ function UpdatePost() {
       method: "PUT",
       headers: {
         "Content-Type": "application/json",
-        Authorization: `Bearer ${jwtToken}`,
+        Authorization: `Bearer ${jwt}`,
       },
       body: JSON.stringify(updatePostFormData),
     })

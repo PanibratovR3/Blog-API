@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import PostItem from "./postItem";
 
 function Home() {
-  let jwtToken = localStorage.getItem("jwt_author") || "";
+  let jwt = localStorage.getItem("jwt_author") || "";
   const verificationResult = useRef(null);
   const [errorPublishFlag, setErrorPublishFlag] = useState(false);
   const [errorDeleteFlag, setErrorDeleteFlag] = useState(false);
@@ -14,7 +14,7 @@ function Home() {
     useEffect(() => {
       fetch(url, {
         headers: {
-          Authorization: `Bearer: ${jwtToken}`,
+          Authorization: `Bearer: ${jwt}`,
         },
       })
         .then((response) => {
@@ -38,7 +38,7 @@ function Home() {
       fetch(url, {
         headers: {
           "Content-Type": "application/json",
-          Authorization: `Bearer ${jwtToken}`,
+          Authorization: `Bearer ${jwt}`,
         },
       })
         .then((response) => {
@@ -63,7 +63,7 @@ function Home() {
       method: "PUT",
       headers: {
         "Content-Type": "application/json",
-        Authorization: `Bearer ${jwtToken}`,
+        Authorization: `Bearer ${jwt}`,
       },
     })
       .then((response) => {
@@ -82,7 +82,7 @@ function Home() {
       method: "PUT",
       headers: {
         "Content-Type": "applicaiton/json",
-        Authorization: `Bearer ${jwtToken}`,
+        Authorization: `Bearer ${jwt}`,
       },
     })
       .then((response) => {
@@ -101,7 +101,7 @@ function Home() {
       method: "DELETE",
       headers: {
         "Content-Type": "application/json",
-        Authorization: `Bearer ${jwtToken}`,
+        Authorization: `Bearer ${jwt}`,
       },
     })
       .then((response) => {
