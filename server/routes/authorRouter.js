@@ -31,5 +31,10 @@ authorRouter.get(
   verifyToken,
   authorController.getPostWithComments
 );
+authorRouter.delete(
+  "/posts/:postId/comments/:commentId",
+  verifyToken,
+  authorController.deleteComment
+);
 
 module.exports = authorRouter;

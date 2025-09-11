@@ -1,11 +1,13 @@
 import { useParams, useNavigate } from "react-router-dom";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import "../styles/viewPost.css";
 
 function ViewPost() {
   const { id } = useParams();
   const navigate = useNavigate();
   const jwt = localStorage.getItem("jwt") || "";
+  const [deleteErrorFlag, setDeleteErrorFlag] = useState(false);
+  const deleteErrorMessage = useRef(null);
   function useFetchPostWithComments(url) {
     const [data, setData] = useState(null);
     const [loadingFlag, setLoadingFlag] = useState(true);
@@ -35,6 +37,36 @@ function ViewPost() {
     }, [url]);
     return { data, loadingFlag, errorFetch };
   }
+  const handleDeleteCommentClick = (commentId) => {
+    fetch(
+      `http://localhost:5000/api/author/posts/${id}/comments/${commentId}/`,
+      {
+        method: "DELETE",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${jwt}`,
+        },
+      }
+    )
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error("Server error.");
+        }
+        return response.json();
+      })
+      .then((response) => {
+        if ("errorMessage" in response) {
+          navigate("/");
+        } else {
+          window.location.reload();
+        }
+      })
+      .catch(() => {
+        deleteErrorMessage.current =
+          "Server error has occurred during deleting the comment.";
+        setDeleteErrorFlag(true);
+      });
+  };
   const { data, loadingFlag, errorFetch } = useFetchPostWithComments(
     `http://localhost:5000/api/author/posts/${id}/comments/`
   );
@@ -51,7 +83,6 @@ function ViewPost() {
       </div>
     );
   } else {
-    console.log(data);
     return (
       <div>
         <div className="view-post-header">{data.post.title}</div>
@@ -65,6 +96,9 @@ function ViewPost() {
             <div className="view-post-text">{data.post.text}</div>
             <hr />
             <div className="view-post-comments-header">Comments:</div>
+            <div className="error">
+              {deleteErrorFlag && deleteErrorMessage.current}
+            </div>
             <div className="view-post-comments-container">
               {data.comments.map((commentItem) => {
                 const dateOfCreation = new Date(commentItem.dateOfCreation);
@@ -81,7 +115,10 @@ function ViewPost() {
                     </div>
                     <div className="comment-item-text">{commentItem.text}</div>
                     <div className="comment-item-options">
-                      <button className="delete-comment-button">
+                      <button
+                        className="delete-comment-button"
+                        onClick={() => handleDeleteCommentClick(commentItem.id)}
+                      >
                         Delete comment
                       </button>
                     </div>
