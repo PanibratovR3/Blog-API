@@ -4,7 +4,7 @@ import "../styles/home.css";
 import PostItem from "./postItem";
 
 function Home() {
-  const jwt = localStorage.getItem("jwt") || "";
+  const jwt = localStorage.getItem("jwt_user") || "";
   const verificationStatus = useRef(null);
   const [publishedPosts, setPublishedPosts] = useState(null);
   function useVerification(url) {
@@ -58,7 +58,7 @@ function Home() {
     return { publishedPostsLoadingFlag, publishedPostsError };
   }
   const handleLogOutClick = () => {
-    localStorage.removeItem("jwt");
+    localStorage.removeItem("jwt_user");
     window.location.reload();
   };
   const { verificationLoadingFlag, verificationError } = useVerification(

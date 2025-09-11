@@ -42,7 +42,7 @@ function SignIn() {
           errorMessage.current = response.errorMessage;
           setErrorFlag(true);
         } else {
-          localStorage.setItem("jwt", response.token);
+          localStorage.setItem("jwt_user", response.token);
           navigate("/");
         }
       })

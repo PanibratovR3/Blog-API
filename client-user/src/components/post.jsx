@@ -5,7 +5,7 @@ import "../styles/post.css";
 function Post() {
   const { id } = useParams();
   const verificationStatus = useRef();
-  const jwt = localStorage.getItem("jwt") || "";
+  const jwt = localStorage.getItem("jwt_user") || "";
   const [commentFormData, setCommentFormData] = useState({
     text: "",
   });
